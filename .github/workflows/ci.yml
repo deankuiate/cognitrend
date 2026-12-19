@@ -1,0 +1,28 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest   # ships with Docker, which Testcontainers needs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21, cache: maven}
+      - run: mvn -B verify
+        working-directory: api
+      - uses: actions/upload-artifact@v4
+        with: {name: jacoco-report, path: api/target/site/jacoco}
+
+  ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: ml/requirements.txt}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+        working-directory: ml
+      - run: python -m pytest -q
+        working-directory: ml

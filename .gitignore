@@ -1,0 +1,8 @@
+target/
+__pycache__/
+.pytest_cache/
+ml/artifacts/
+.idea/
+.vscode/
+*.log
+.env

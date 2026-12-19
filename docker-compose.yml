@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cognitrend
+      POSTGRES_USER: cognitrend
+      POSTGRES_PASSWORD: cognitrend
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognitrend"]
+      interval: 5s
+      retries: 10
+
+  ml:
+    build: ./ml
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 10
+
+  api:
+    build: ./api
+    ports: ["8080:8080"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/cognitrend
+      SPRING_DATASOURCE_USERNAME: cognitrend
+      SPRING_DATASOURCE_PASSWORD: cognitrend
+      ML_BASE_URL: http://ml:8000
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-local-dev-secret-0123456789}
+    depends_on:
+      db: {condition: service_healthy}
+      ml: {condition: service_healthy}
+
+volumes:
+  pgdata:
