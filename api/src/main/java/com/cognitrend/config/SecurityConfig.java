@@ -21,8 +21,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())  // stateless bearer-token API, no cookies
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/api/auth/**", "/actuator/health").permitAll()
-                .anyRequest().authenticated())
+                .requestMatchers("/api/auth/**", "/actuator/health", "/error").permitAll()                .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
         return http.build();
