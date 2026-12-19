@@ -8,6 +8,7 @@ from torch import nn
 
 from .features import FEATURES, WINDOW, relative, to_window
 
+torch.backends.mkldnn.enabled = False
 
 class TrendLSTM(nn.Module):
     def __init__(self, n_features: int = len(FEATURES), hidden: int = 32, dropout: float = 0.1):
