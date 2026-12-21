@@ -94,4 +94,5 @@ Record your own numbers here after running it on your machine:
 
 | Scenario | VUs | Throughput | p95 latency | Error rate |
 |---|---|---|---|---|
-| register once, then POST session + GET trend | 50 | _fill in_ | _fill in_ | _fill in_ |
+| register once, then POST session + GET trend (model inference on each trend call) | 50 | ~258 req/s | 166 ms | 0.00% |
+_Measured locally with k6 over 100 s: Docker Desktop on a laptop, with the database, ML service, API and load generator all on the same machine. Treat it as a relative benchmark, not a production figure._
