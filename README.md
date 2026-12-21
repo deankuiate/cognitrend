@@ -1,5 +1,7 @@
 # CogniTrend
 
+![CI](https://github.com/deankuiate/cognitrend/actions/workflows/ci.yml/badge.svg)
+
 A backend platform that ingests cognitive-game session data (reaction time, accuracy, completion time, response variability), stores it, and uses a PyTorch model to flag **trend shifts** in a user's performance over time.
 
 Built as the backend/ML extension of [Mindful Minutes](https://github.com/deankuiate/mindfulminutes). Same design principle: **trend-only, never a diagnosis**, and **no PII** (anonymous handles, no names or emails).
