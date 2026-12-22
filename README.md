@@ -23,6 +23,7 @@ flowchart LR
 | ML | Python, PyTorch (LSTM), scikit-learn (baseline), FastAPI |
 | Ops | Docker Compose, GitHub Actions CI, k6 load test |
 | Tests | JUnit 5, Mockito, Testcontainers (real Postgres), pytest |
+| Frontend | React 18, TypeScript, Vite, nginx |
 
 ## Run it
 
@@ -96,3 +97,12 @@ Record your own numbers here after running it on your machine:
 |---|---|---|---|---|
 | register once, then POST session + GET trend (model inference on each trend call) | 50 | ~258 req/s | 166 ms | 0.00% |
 _Measured locally with k6 over 100 s: Docker Desktop on a laptop, with the database, ML service, API and load generator all on the same machine. Treat it as a relative benchmark, not a production figure._
+
+## Dashboard
+
+A React + TypeScript (Vite) dashboard at **http://localhost:3000** after `docker compose up --build`.
+
+- Creates a random anonymous profile on load. No sign-up form.
+- Shows the trend status and model score, charts of reaction time and accuracy, and recent sessions.
+- Has buttons to simulate a stable or declining player, so you can see the model react.
+- Served by nginx, which forwards `/api` to the Spring Boot service.
